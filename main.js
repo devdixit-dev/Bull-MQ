@@ -3,6 +3,7 @@ import 'dotenv/config';
 import { emailQueue } from './email.queue.js';
 
 const app = express();
+const port = process.env.PORT
 
 app.use(express.json());
 
@@ -35,6 +36,6 @@ app.post('/send-mail', async (req, res) => {
   }
 });
 
-app.listen(3000, () => {
-  console.log('Server: 3000');
+app.listen(port, () => {
+  console.log(`Server: ${port}`);
 });
