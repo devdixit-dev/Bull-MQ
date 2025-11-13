@@ -6,3 +6,7 @@ export const emailQueue = new Queue('emailQueue', {
     port: 6379
   }
 });
+
+emailQueue.on('error', (err) => {
+  console.log(`Queue error: ${err}`);
+});

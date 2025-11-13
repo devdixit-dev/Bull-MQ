@@ -16,11 +16,10 @@ app.get('/health', (_, res) => {
 
 app.post('/send-mail', async (req, res) => {
   try{
-    const { email, subject, text } = req.body;
+    const { to, subject, text } = req.body;
 
     const job = await emailQueue.add('emailQueue', {
-      to: email,
-      subject, text
+      to, subject, text
     }, { attempts: 3, delay: 2000 });
 
     return res.status(202).json({
