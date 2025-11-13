@@ -4,13 +4,13 @@ import { sendMail } from '../utils/sendMail.js';
 
 export const emailWorker = new Worker(
   'email-queue',
-  async (job: Job) => {
+  async (job) => {
     const { to, subject, text } = job.data;
 
     try {
       await sendMail(to, subject, text);
       console.log(`✅ Email sent to ${to}`);
-    } catch (err: any) {
+    } catch (err) {
       console.error(`❌ Failed to send email to ${to}:`, err.message);
       throw err; // BullMQ will handle retries
     }
